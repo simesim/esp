@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "loboтряс · Испанский с Балбесиком",
+  "short_name": "loboтряс",
+  "lang": "ru",
+  "description": "Испанский A1. Уроки, словарь, повторение и чтение.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8ef",
+  "theme_color": "#faf8ef",
+  "icons": [
+    {"src":"./assets/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./assets/icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

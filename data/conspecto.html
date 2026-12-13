@@ -1,0 +1,1826 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Испанский · конспект</title>
+<style>
+  :root{
+    --bg:#FBF6EC;
+    --bg-2:#F4ECDB;
+    --ink:#1A1613;
+    --ink-2:#4A4238;
+    --muted:#8C8377;
+    --rule:#E4D9C1;
+    --accent:#C1272D;      /* rojo */
+    --accent-2:#E4A017;    /* saffron */
+    --accent-3:#2B5F5A;    /* verde oscuro — контраст */
+    --paper:#FFFDF7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:16px}
+  body{
+    font-family:'Manrope',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* декоративный фон под мадридскую плитку — очень деликатно */
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:
+      radial-gradient(circle at 20px 20px, rgba(193,39,45,.03) 2px, transparent 2px),
+      radial-gradient(circle at 40px 40px, rgba(228,160,23,.03) 1px, transparent 1px);
+    background-size:60px 60px, 40px 40px;
+    pointer-events:none;z-index:0;
+  }
+  .layout{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    gap:48px;
+    max-width:1200px;
+    margin:0 auto;
+    padding:32px 32px 96px;
+    position:relative;z-index:1;
+  }
+  aside{
+    position:sticky;top:24px;align-self:start;
+    max-height:calc(100vh - 48px);
+    overflow-y:auto;
+    padding-right:8px;
+  }
+  aside::-webkit-scrollbar{width:4px}
+  aside::-webkit-scrollbar-thumb{background:var(--rule);border-radius:2px}
+  .brand{
+    font-family:'Playfair Display',serif;
+    font-weight:900;
+    font-size:28px;
+    line-height:1;
+    letter-spacing:-.01em;
+    margin-bottom:4px;
+  }
+  .brand em{font-style:italic;color:var(--accent);font-weight:700}
+  .brand-sub{
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    color:var(--muted);
+    margin-bottom:28px;
+  }
+  nav ol{list-style:none;counter-reset:sec}
+  nav li{counter-increment:sec;margin-bottom:2px}
+  nav a{
+    display:grid;
+    grid-template-columns:26px 1fr;
+    align-items:baseline;
+    padding:6px 0;
+    color:var(--ink-2);
+    text-decoration:none;
+    font-size:13.5px;
+    border-radius:2px;
+    transition:color .15s;
+  }
+  nav a::before{
+    content:counter(sec,decimal-leading-zero);
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;
+    color:var(--muted);
+    letter-spacing:.02em;
+  }
+  nav a:hover{color:var(--accent)}
+  nav a:hover::before{color:var(--accent)}
+  main{max-width:760px}
+  .hero{
+    padding:24px 0 56px;
+    border-bottom:1px solid var(--rule);
+    margin-bottom:56px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    color:var(--accent);
+    margin-bottom:16px;
+  }
+  h1{
+    font-family:'Playfair Display',serif;
+    font-weight:900;
+    font-size:clamp(44px,6vw,68px);
+    line-height:1;
+    letter-spacing:-.02em;
+    margin-bottom:20px;
+  }
+  h1 em{font-style:italic;font-weight:500;color:var(--accent-3)}
+  .hero p{
+    font-size:17px;
+    color:var(--ink-2);
+    max-width:520px;
+    line-height:1.6;
+  }
+  section{
+    padding:8px 0 72px;
+    scroll-margin-top:24px;
+  }
+  section + section{border-top:1px solid var(--rule)}
+  section + section{padding-top:56px}
+  .sec-head{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:24px;
+    align-items:baseline;
+    margin-bottom:36px;
+  }
+  .sec-num{
+    font-family:'Playfair Display',serif;
+    font-size:64px;
+    font-weight:900;
+    line-height:.9;
+    color:var(--accent-2);
+    font-style:italic;
+  }
+  .sec-title h2{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:34px;
+    line-height:1.05;
+    letter-spacing:-.01em;
+    margin-bottom:4px;
+  }
+  .sec-title .es{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    color:var(--accent);
+    font-weight:500;
+    font-size:20px;
+  }
+  h3{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:19px;
+    margin:32px 0 12px;
+    letter-spacing:-.005em;
+  }
+  h3 .ru{color:var(--muted);font-weight:500;font-size:14px;font-family:'Manrope',sans-serif;font-style:normal;margin-left:8px}
+  p{margin-bottom:14px;color:var(--ink-2)}
+  .note{
+    background:var(--paper);
+    border-left:3px solid var(--accent-2);
+    padding:14px 18px;
+    margin:18px 0;
+    font-size:14.5px;
+    color:var(--ink-2);
+    border-radius:0 4px 4px 0;
+  }
+  .note strong{color:var(--ink)}
+  /* таблицы словаря */
+  .vocab{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    overflow:hidden;
+    margin:12px 0 8px;
+  }
+  .vocab .row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    padding:10px 16px;
+    border-bottom:1px solid var(--rule);
+    align-items:baseline;
+  }
+  .vocab .row:nth-last-child(-n+2){border-bottom:0}
+  .vocab .row:nth-child(4n+3),
+  .vocab .row:nth-child(4n){background:rgba(228,217,193,.15)}
+  .vocab.single{grid-template-columns:1fr}
+  .vocab.single .row{border-bottom:1px solid var(--rule)}
+  .vocab.single .row:last-child{border-bottom:0}
+  .vocab.single .row:nth-child(even){background:rgba(228,217,193,.18)}
+  .es-word{
+    font-family:'Playfair Display',serif;
+    font-weight:500;
+    color:var(--ink);
+    font-size:15.5px;
+  }
+  .es-word em{color:var(--accent);font-style:italic;font-weight:500}
+  .ru-word{color:var(--ink-2);font-size:14.5px}
+  .pron{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    color:var(--muted);
+    margin-left:6px;
+  }
+  /* примеры-предложения */
+  .examples{margin:16px 0}
+  .ex{
+    display:grid;
+    grid-template-columns:1fr;
+    padding:10px 0;
+    border-bottom:1px dashed var(--rule);
+  }
+  .ex:last-child{border-bottom:0}
+  .ex .es-s{
+    font-family:'Playfair Display',serif;
+    font-size:17px;
+    color:var(--ink);
+    margin-bottom:2px;
+  }
+  .ex .es-s em{color:var(--accent);font-style:italic}
+  .ex .ru-s{font-size:14.5px;color:var(--ink-2)}
+  /* грид для чисел, алфавита и т.п. */
+  .grid-mini{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    overflow:hidden;
+    margin:12px 0;
+  }
+  .grid-mini .cell{
+    background:var(--paper);
+    padding:12px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .grid-mini .num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:.04em;
+  }
+  .grid-mini .word{
+    font-family:'Playfair Display',serif;
+    font-size:16px;
+    color:var(--ink);
+    font-weight:500;
+  }
+  /* алфавит */
+  .alpha{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    overflow:hidden;
+    margin:12px 0;
+  }
+  .alpha .letter{
+    background:var(--paper);
+    padding:14px 10px;
+    text-align:center;
+  }
+  .alpha .letter.special{background:#FDF3E0}
+  .alpha .big{
+    font-family:'Playfair Display',serif;
+    font-weight:900;
+    font-size:22px;
+    line-height:1;
+    color:var(--ink);
+  }
+  .alpha .big em{color:var(--accent);font-style:italic}
+  .alpha .name{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+    letter-spacing:.02em;
+  }
+  .alpha .hint{
+    font-size:10.5px;
+    color:var(--accent);
+    margin-top:2px;
+    font-style:italic;
+  }
+  /* цвета-плашки */
+  .colors{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:10px;
+    margin:14px 0;
+  }
+  .color{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:12px 14px;
+    display:grid;
+    grid-template-columns:32px 1fr;
+    gap:12px;
+    align-items:center;
+  }
+  .swatch{
+    width:32px;height:32px;border-radius:4px;
+    border:1px solid rgba(0,0,0,.08);
+  }
+  .color .es-c{
+    font-family:'Playfair Display',serif;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .color .ru-c{font-size:13px;color:var(--muted)}
+  /* флаги/страны */
+  .countries{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:8px;
+    margin:12px 0;
+  }
+  .country{
+    display:grid;
+    grid-template-columns:32px 1fr;
+    gap:12px;
+    padding:8px 12px;
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    align-items:center;
+  }
+  .flag{font-size:22px;line-height:1}
+  .country .es-c{
+    font-family:'Playfair Display',serif;
+    font-size:14.5px;
+    color:var(--ink);
+    line-height:1.1;
+  }
+  .country .ru-c{font-size:12.5px;color:var(--muted)}
+  /* спряжение */
+  .conjug{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    overflow:hidden;
+    margin:14px 0;
+    display:grid;
+    grid-template-columns:1fr 1fr 1.2fr;
+  }
+  .conjug .h{
+    background:var(--bg-2);
+    padding:10px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    color:var(--muted);
+    border-bottom:1px solid var(--rule);
+  }
+  .conjug .c{
+    padding:10px 14px;
+    border-bottom:1px solid var(--rule);
+    font-size:14.5px;
+  }
+  .conjug .c.es{
+    font-family:'Playfair Display',serif;
+    color:var(--accent);
+    font-weight:500;
+    font-style:italic;
+  }
+  .conjug > *:nth-last-child(-n+3){border-bottom:0}
+  /* правила артиклей */
+  .articles{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin:16px 0;
+  }
+  .art-block{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:16px 18px;
+  }
+  .art-block h4{
+    font-family:'Playfair Display',serif;
+    font-size:16px;
+    margin-bottom:10px;
+    color:var(--ink);
+  }
+  .art-block h4 em{color:var(--accent);font-style:italic}
+  .art-row{
+    display:grid;
+    grid-template-columns:60px 1fr;
+    gap:10px;
+    padding:5px 0;
+    font-size:14.5px;
+    border-bottom:1px dashed var(--rule);
+  }
+  .art-row:last-child{border-bottom:0}
+  .art-row .form{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    color:var(--accent);
+    font-style:italic;
+  }
+  .art-row .info{color:var(--ink-2);font-size:13.5px}
+  /* правила plural */
+  .rules{margin:14px 0}
+  .rule{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:16px;
+    padding:14px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .rule:last-child{border-bottom:0}
+  .rule-num{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:900;
+    font-size:32px;
+    color:var(--accent-2);
+    line-height:1;
+  }
+  .rule-body h4{
+    font-family:'Playfair Display',serif;
+    font-size:16px;
+    margin-bottom:6px;
+  }
+  .rule-body .transforms{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:var(--ink);
+    margin-top:6px;
+    line-height:1.9;
+  }
+  .rule-body .transforms .arrow{color:var(--accent);margin:0 6px}
+  .footer{
+    margin-top:64px;
+    padding-top:32px;
+    border-top:1px solid var(--rule);
+    font-size:13px;
+    color:var(--muted);
+    text-align:center;
+  }
+  .footer em{color:var(--accent);font-style:italic}
+
+  /* мобилка */
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr;gap:24px;padding:20px 20px 64px}
+    aside{position:relative;top:0;max-height:none}
+    nav{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:0 12px;
+      border-top:1px solid var(--rule);
+      border-bottom:1px solid var(--rule);
+      padding:12px 0;
+    }
+    .brand{font-size:22px}
+    .brand-sub{margin-bottom:12px}
+    .vocab{grid-template-columns:1fr}
+    .articles{grid-template-columns:1fr}
+    .conjug{grid-template-columns:1fr 1fr 1.5fr;font-size:13px}
+    .sec-num{font-size:44px}
+    .sec-title h2{font-size:26px}
+    h1{font-size:40px}
+  }
+
+  /* печать */
+  @media print{
+    body{background:#fff;color:#000}
+    body::before{display:none}
+    aside{display:none}
+    .layout{grid-template-columns:1fr;padding:0;max-width:none}
+    section{page-break-inside:avoid;padding:20px 0}
+    .sec-num{color:#000}
+    .es-word em,.ex .es-s em,.brand em,h1 em{color:#000}
+  }
+
+body::before{display:none} :root{--bg:#f8f6e9;--paper:#f8f6e9;--ink:#080b30;--ink-2:#333650;--muted:#626274;--rule:#d8d2c7;--accent:#9b365e;--accent-2:#9b365e;--accent-3:#080b30;} body{font-family:Arial,sans-serif} .note{border-left:0;border-top:1px solid var(--rule);border-radius:0} .brand,h1,h2,h3{font-family:Georgia,serif} 
+
+@font-face{font-family:Manrope;src:url(../assets/fonts/Manrope_400Regular.woff)}
+@font-face{font-family:Manrope;font-weight:700;src:url(../assets/fonts/Manrope_700Bold.woff)}
+@font-face{font-family:Playfair Display;font-style:italic;src:url(../assets/fonts/PlayfairDisplay_400Regular_Italic.woff)}
+@font-face{font-family:Pics;src:url(../assets/fonts/pictures.woff)}
+:root{--accent:#97355c;--bg:#faf8ed;--ink:#0c1537;--ink-2:#23294a;--accent-2:#9a3758;--accent-3:#263c76;--muted:#625e70;}
+body::before{display:none}.layout>*{min-width:0}.flag{font-family:Pics,sans-serif}
+.england{display:block;width:28px;height:17px;background:#fff;position:relative;border:1px solid #ccc}
+.england:before,.england:after{content:'';position:absolute;inset:40% 0;background:#c13240}.england:after{inset:0 44%}
+@media(max-width:600px){.layout{padding:18px 15px 44px}.row{flex-wrap:wrap}body{overflow-wrap:anywhere}table{max-width:100%;display:block;overflow:auto}}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside>
+  <div class="brand">Espa<em>ñ</em>ol</div>
+  <div class="brand-sub">Конспект · A1</div>
+  <nav>
+    <ol>
+      <li><a href="#saludos">Приветствия</a></li>
+      <li><a href="#alfabeto">Алфавит</a></li>
+      <li><a href="#articulos">Артикли</a></li>
+      <li><a href="#plural">Множественное число</a></li>
+      <li><a href="#numeros">Цифры</a></li>
+      <li><a href="#colores">Цвета</a></li>
+      <li><a href="#cara">Части лица</a></li>
+      <li><a href="#cuerpo">Части тела</a></li>
+      <li><a href="#habitacion">Комната</a></li>
+      <li><a href="#personas">Люди</a></li>
+      <li><a href="#animales">Животные</a></li>
+      <li><a href="#lugares">Деревня, город, страна</a></li>
+      <li><a href="#paises">Страны и флаги</a></li>
+      <li><a href="#preposicion">Предлог «в»</a></li>
+      <li><a href="#tener">У меня есть</a></li>
+      <li><a href="#dias">Дни недели</a></li>
+      <li><a href="#meses">Месяцы</a></li>
+      <li><a href="#numeros-grandes">Числа > 100</a></li>
+      <li><a href="#direcciones">Направления</a></li>
+      <li><a href="#adjetivos">Прилагательные</a></li>
+      <li><a href="#hora">Время</a></li>
+      <li><a href="#dinero">Деньги</a></li>
+      <li><a href="#preguntas">Главные вопросы</a></li>
+      <li><a href="#ser-estar">Ser и estar</a></li>
+      <li><a href="#ir">Глагол ir</a></li>
+      <li><a href="#comida">Еда и напитки</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main>
+
+<div class="hero">
+  <div class="eyebrow">Sima · apuntes</div>
+  <h1>Испанский <em>по темам</em></h1>
+  <p>Всё, что прошли на уроках — в одном месте. Слева навигация по разделам, у каждого слова перевод, у грамматики — примеры с разбором.</p>
+</div>
+
+<!-- 1. ПРИВЕТСТВИЯ -->
+<section id="saludos">
+  <div class="sec-head">
+    <div class="sec-num">1</div>
+    <div class="sec-title">
+      <h2>Приветствия</h2>
+      <div class="es">Saludos y despedidas</div>
+    </div>
+  </div>
+
+  <h3>Здравствуйте <span class="ru">— hola y saludos</span></h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">¡Hola!</span><span class="ru-word">Привет!</span></div>
+    <div class="row"><span class="es-word">¡Buenos días!</span><span class="ru-word">Доброе утро! / Добрый день!</span></div>
+    <div class="row"><span class="es-word">¡Buenas tardes!</span><span class="ru-word">Добрый день! (после полудня)</span></div>
+    <div class="row"><span class="es-word">¡Buenas noches!</span><span class="ru-word">Добрый вечер! / Спокойной ночи!</span></div>
+  </div>
+
+  <h3>Как дела? <span class="ru">— ¿cómo estás?</span></h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">¿Cómo <em>estás</em>?</div><div class="ru-s">Как дела? <span class="pron">(ты)</span></div></div>
+    <div class="ex"><div class="es-s">¿Cómo está <em>usted</em>?</div><div class="ru-s">Как у Вас дела? <span class="pron">(вежливо)</span></div></div>
+    <div class="ex"><div class="es-s">Muy bien, gracias.</div><div class="ru-s">Очень хорошо, спасибо.</div></div>
+    <div class="ex"><div class="es-s">Bien. ¿Y tú?</div><div class="ru-s">Хорошо. А ты?</div></div>
+    <div class="ex"><div class="es-s">Así así. / Regular.</div><div class="ru-s">Так себе. / Сносно.</div></div>
+    <div class="ex"><div class="es-s">Mal.</div><div class="ru-s">Плохо.</div></div>
+  </div>
+
+  <h3>Знакомство <span class="ru">— presentarse</span></h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">¿Cómo te <em>llamas</em>?</div><div class="ru-s">Как тебя зовут?</div></div>
+    <div class="ex"><div class="es-s">Me <em>llamo</em> Sima.</div><div class="ru-s">Меня зовут Сима.</div></div>
+    <div class="ex"><div class="es-s">Mucho gusto.</div><div class="ru-s">Очень приятно.</div></div>
+    <div class="ex"><div class="es-s">Encantado. / Encantada.</div><div class="ru-s">Очень приятно. <span class="pron">(м / ж)</span></div></div>
+    <div class="ex"><div class="es-s">¿De dónde <em>eres</em>?</div><div class="ru-s">Откуда ты?</div></div>
+    <div class="ex"><div class="es-s">Soy de Rusia.</div><div class="ru-s">Я из России.</div></div>
+  </div>
+
+  <h3>Пока <span class="ru">— despedidas</span></h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">¡Adiós!</span><span class="ru-word">Пока! / До свидания!</span></div>
+    <div class="row"><span class="es-word">¡Hasta luego!</span><span class="ru-word">До скорого!</span></div>
+    <div class="row"><span class="es-word">¡Hasta mañana!</span><span class="ru-word">До завтра!</span></div>
+    <div class="row"><span class="es-word">¡Hasta pronto!</span><span class="ru-word">До скорой встречи!</span></div>
+    <div class="row"><span class="es-word">¡Nos vemos!</span><span class="ru-word">Увидимся!</span></div>
+    <div class="row"><span class="es-word">¡Chao!</span><span class="ru-word">Чао! (неформально)</span></div>
+  </div>
+</section>
+
+<!-- 2. АЛФАВИТ -->
+<section id="alfabeto">
+  <div class="sec-head">
+    <div class="sec-num">2</div>
+    <div class="sec-title">
+      <h2>Алфавит</h2>
+      <div class="es">El alfabeto español</div>
+    </div>
+  </div>
+
+  <p>В испанском алфавите <strong>27 букв</strong> — все латинские плюс уникальная <em>Ñ</em>. Оранжевым отмечены буквы с особенностями произношения.</p>
+
+  <div class="alpha">
+    <div class="letter"><div class="big">A a</div><div class="name">a</div></div>
+    <div class="letter"><div class="big">B b</div><div class="name">be</div></div>
+    <div class="letter special"><div class="big">C c</div><div class="name">ce</div><div class="hint">c+e,i → «с»</div></div>
+    <div class="letter"><div class="big">D d</div><div class="name">de</div></div>
+    <div class="letter"><div class="big">E e</div><div class="name">e</div></div>
+    <div class="letter"><div class="big">F f</div><div class="name">efe</div></div>
+    <div class="letter special"><div class="big">G g</div><div class="name">ge</div><div class="hint">g+e,i → «х»</div></div>
+    <div class="letter special"><div class="big">H h</div><div class="name">hache</div><div class="hint">не читается</div></div>
+    <div class="letter"><div class="big">I i</div><div class="name">i</div></div>
+    <div class="letter special"><div class="big">J j</div><div class="name">jota</div><div class="hint">«х»</div></div>
+    <div class="letter"><div class="big">K k</div><div class="name">ka</div></div>
+    <div class="letter"><div class="big">L l</div><div class="name">ele</div></div>
+    <div class="letter"><div class="big">M m</div><div class="name">eme</div></div>
+    <div class="letter"><div class="big">N n</div><div class="name">ene</div></div>
+    <div class="letter special"><div class="big">Ñ <em>ñ</em></div><div class="name">eñe</div><div class="hint">«нь»</div></div>
+    <div class="letter"><div class="big">O o</div><div class="name">o</div></div>
+    <div class="letter"><div class="big">P p</div><div class="name">pe</div></div>
+    <div class="letter special"><div class="big">Q q</div><div class="name">cu</div><div class="hint">только qu — «к»</div></div>
+    <div class="letter"><div class="big">R r</div><div class="name">erre</div></div>
+    <div class="letter"><div class="big">S s</div><div class="name">ese</div></div>
+    <div class="letter"><div class="big">T t</div><div class="name">te</div></div>
+    <div class="letter"><div class="big">U u</div><div class="name">u</div></div>
+    <div class="letter"><div class="big">V v</div><div class="name">uve</div></div>
+    <div class="letter"><div class="big">W w</div><div class="name">uve doble</div></div>
+    <div class="letter"><div class="big">X x</div><div class="name">equis</div></div>
+    <div class="letter"><div class="big">Y y</div><div class="name">ye</div></div>
+    <div class="letter special"><div class="big">Z z</div><div class="name">zeta</div><div class="hint">«с» (Испания: θ)</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Диграфы</strong> — <em>ch</em> (чё): <em>chico</em> (парень) · <em>ll</em> (й/ль): <em>llamar</em> (звать) · <em>rr</em> (раскатистое рр): <em>perro</em> (собака).
+  </div>
+</section>
+
+<!-- 3. АРТИКЛИ -->
+<section id="articulos">
+  <div class="sec-head">
+    <div class="sec-num">3</div>
+    <div class="sec-title">
+      <h2>Артикли</h2>
+      <div class="es">Los artículos</div>
+    </div>
+  </div>
+
+  <p>Артикль зависит от <strong>рода</strong> (мужской / женский) и <strong>числа</strong> (единственное / множественное). Определённый — про уже известное, неопределённый — про какое-то, любое.</p>
+
+  <div class="articles">
+    <div class="art-block">
+      <h4>Определённый <em>— el artículo definido</em></h4>
+      <div class="art-row"><span class="form">el</span><span class="info">м. р. ед. ч. — <em>el libro</em> (книга)</span></div>
+      <div class="art-row"><span class="form">la</span><span class="info">ж. р. ед. ч. — <em>la casa</em> (дом)</span></div>
+      <div class="art-row"><span class="form">los</span><span class="info">м. р. мн. ч. — <em>los libros</em> (книги)</span></div>
+      <div class="art-row"><span class="form">las</span><span class="info">ж. р. мн. ч. — <em>las casas</em> (дома)</span></div>
+    </div>
+    <div class="art-block">
+      <h4>Неопределённый <em>— el artículo indefinido</em></h4>
+      <div class="art-row"><span class="form">un</span><span class="info">м. р. ед. ч. — <em>un libro</em> (какая-то книга)</span></div>
+      <div class="art-row"><span class="form">una</span><span class="info">ж. р. ед. ч. — <em>una casa</em> (какой-то дом)</span></div>
+      <div class="art-row"><span class="form">unos</span><span class="info">м. р. мн. ч. — <em>unos libros</em> (какие-то книги)</span></div>
+      <div class="art-row"><span class="form">unas</span><span class="info">ж. р. мн. ч. — <em>unas casas</em> (какие-то дома)</span></div>
+    </div>
+  </div>
+
+  <h3>Как определить род <span class="ru">— по окончанию</span></h3>
+  <div class="vocab single">
+    <div class="row"><span class="es-word">-o → мужской род</span><span class="ru-word"><em>el libro, el niño, el perro</em></span></div>
+    <div class="row"><span class="es-word">-a → женский род</span><span class="ru-word"><em>la casa, la niña, la mesa</em></span></div>
+    <div class="row"><span class="es-word">-ción, -sión, -dad, -tad → ж. р.</span><span class="ru-word"><em>la canción, la ciudad, la libertad</em></span></div>
+    <div class="row"><span class="es-word">Исключения нужно запомнить</span><span class="ru-word"><em>el día</em> (день), <em>la mano</em> (рука), <em>el mapa</em></span></div>
+  </div>
+
+  <h3>Примеры <span class="ru">— в предложении</span></h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s"><em>El</em> perro es grande.</div><div class="ru-s">(Эта, конкретная) собака большая.</div></div>
+    <div class="ex"><div class="es-s">Tengo <em>un</em> perro.</div><div class="ru-s">У меня есть (какая-то) собака.</div></div>
+    <div class="ex"><div class="es-s"><em>La</em> casa de María es blanca.</div><div class="ru-s">Дом Марии белый.</div></div>
+    <div class="ex"><div class="es-s">Veo <em>unas</em> flores.</div><div class="ru-s">Я вижу (какие-то) цветы.</div></div>
+  </div>
+</section>
+
+<!-- 4. МНОЖЕСТВЕННОЕ ЧИСЛО -->
+<section id="plural">
+  <div class="sec-head">
+    <div class="sec-num">4</div>
+    <div class="sec-title">
+      <h2>Множественное число</h2>
+      <div class="es">El plural</div>
+    </div>
+  </div>
+
+  <p>Три простых правила — по последней букве слова.</p>
+
+  <div class="rules">
+    <div class="rule">
+      <div class="rule-num">1</div>
+      <div class="rule-body">
+        <h4>Оканчивается на гласную → добавляем <em>-s</em></h4>
+        <div class="transforms">
+          libro <span class="arrow">→</span> libros &nbsp;·&nbsp; casa <span class="arrow">→</span> casas &nbsp;·&nbsp; perro <span class="arrow">→</span> perros &nbsp;·&nbsp; niña <span class="arrow">→</span> niñas
+        </div>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-num">2</div>
+      <div class="rule-body">
+        <h4>Оканчивается на согласную → добавляем <em>-es</em></h4>
+        <div class="transforms">
+          papel <span class="arrow">→</span> papeles &nbsp;·&nbsp; flor <span class="arrow">→</span> flores &nbsp;·&nbsp; ciudad <span class="arrow">→</span> ciudades &nbsp;·&nbsp; color <span class="arrow">→</span> colores
+        </div>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-num">3</div>
+      <div class="rule-body">
+        <h4>Оканчивается на <em>-z</em> → меняем на <em>-ces</em></h4>
+        <div class="transforms">
+          lápiz <span class="arrow">→</span> lápices &nbsp;·&nbsp; pez <span class="arrow">→</span> peces &nbsp;·&nbsp; luz <span class="arrow">→</span> luces &nbsp;·&nbsp; nariz <span class="arrow">→</span> narices
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Не забывай:</strong> артикль меняется вместе с существительным. <em>el libro → los libros</em>, <em>la flor → las flores</em>.
+  </div>
+</section>
+
+<!-- 5. ЦИФРЫ -->
+<section id="numeros">
+  <div class="sec-head">
+    <div class="sec-num">5</div>
+    <div class="sec-title">
+      <h2>Цифры</h2>
+      <div class="es">Los números</div>
+    </div>
+  </div>
+
+  <h3>От 0 до 20 <span class="ru">— заучиваются наизусть</span></h3>
+  <div class="grid-mini">
+    <div class="cell"><span class="num">0</span><span class="word">cero</span></div>
+    <div class="cell"><span class="num">1</span><span class="word">uno</span></div>
+    <div class="cell"><span class="num">2</span><span class="word">dos</span></div>
+    <div class="cell"><span class="num">3</span><span class="word">tres</span></div>
+    <div class="cell"><span class="num">4</span><span class="word">cuatro</span></div>
+    <div class="cell"><span class="num">5</span><span class="word">cinco</span></div>
+    <div class="cell"><span class="num">6</span><span class="word">seis</span></div>
+    <div class="cell"><span class="num">7</span><span class="word">siete</span></div>
+    <div class="cell"><span class="num">8</span><span class="word">ocho</span></div>
+    <div class="cell"><span class="num">9</span><span class="word">nueve</span></div>
+    <div class="cell"><span class="num">10</span><span class="word">diez</span></div>
+    <div class="cell"><span class="num">11</span><span class="word">once</span></div>
+    <div class="cell"><span class="num">12</span><span class="word">doce</span></div>
+    <div class="cell"><span class="num">13</span><span class="word">trece</span></div>
+    <div class="cell"><span class="num">14</span><span class="word">catorce</span></div>
+    <div class="cell"><span class="num">15</span><span class="word">quince</span></div>
+    <div class="cell"><span class="num">16</span><span class="word">dieciséis</span></div>
+    <div class="cell"><span class="num">17</span><span class="word">diecisiete</span></div>
+    <div class="cell"><span class="num">18</span><span class="word">dieciocho</span></div>
+    <div class="cell"><span class="num">19</span><span class="word">diecinueve</span></div>
+    <div class="cell"><span class="num">20</span><span class="word">veinte</span></div>
+  </div>
+
+  <h3>21–29 <span class="ru">— пишутся слитно</span></h3>
+  <div class="grid-mini">
+    <div class="cell"><span class="num">21</span><span class="word">veintiuno</span></div>
+    <div class="cell"><span class="num">22</span><span class="word">veintidós</span></div>
+    <div class="cell"><span class="num">23</span><span class="word">veintitrés</span></div>
+    <div class="cell"><span class="num">24</span><span class="word">veinticuatro</span></div>
+    <div class="cell"><span class="num">25</span><span class="word">veinticinco</span></div>
+    <div class="cell"><span class="num">26</span><span class="word">veintiséis</span></div>
+    <div class="cell"><span class="num">27</span><span class="word">veintisiete</span></div>
+    <div class="cell"><span class="num">28</span><span class="word">veintiocho</span></div>
+    <div class="cell"><span class="num">29</span><span class="word">veintinueve</span></div>
+  </div>
+
+  <h3>Десятки <span class="ru">— и как составлять числа</span></h3>
+  <div class="grid-mini">
+    <div class="cell"><span class="num">30</span><span class="word">treinta</span></div>
+    <div class="cell"><span class="num">40</span><span class="word">cuarenta</span></div>
+    <div class="cell"><span class="num">50</span><span class="word">cincuenta</span></div>
+    <div class="cell"><span class="num">60</span><span class="word">sesenta</span></div>
+    <div class="cell"><span class="num">70</span><span class="word">setenta</span></div>
+    <div class="cell"><span class="num">80</span><span class="word">ochenta</span></div>
+    <div class="cell"><span class="num">90</span><span class="word">noventa</span></div>
+    <div class="cell"><span class="num">100</span><span class="word">cien</span></div>
+  </div>
+
+  <div class="note">
+    <strong>При записи чисел от 31 до 99</strong> десятки и единицы соединяются через <em>y</em> (и): <em>treinta y uno</em> (31), <em>cuarenta y dos</em> (42), <em>sesenta y ocho</em> (68). <br>
+    <strong>100</strong> — <em>cien</em> ровно сто, <em>ciento</em> — если дальше есть цифры: <em>ciento cinco</em> (105).
+  </div>
+
+  <h3>Примеры <span class="ru">— в предложении</span></h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Tengo <em>diecinueve</em> años.</div><div class="ru-s">Мне 19 лет.</div></div>
+    <div class="ex"><div class="es-s">Hay <em>treinta y dos</em> alumnos.</div><div class="ru-s">Учеников 32.</div></div>
+    <div class="ex"><div class="es-s">El libro cuesta <em>quince</em> euros.</div><div class="ru-s">Книга стоит 15 евро.</div></div>
+  </div>
+</section>
+
+<!-- 6. ЦВЕТА -->
+<section id="colores">
+  <div class="sec-head">
+    <div class="sec-num">6</div>
+    <div class="sec-title">
+      <h2>Цвета</h2>
+      <div class="es">Los colores</div>
+    </div>
+  </div>
+
+  <div class="colors">
+    <div class="color"><div class="swatch" style="background:#C1272D"></div><div><div class="es-c">rojo / roja</div><div class="ru-c">красный</div></div></div>
+    <div class="color"><div class="swatch" style="background:#2B60C1"></div><div><div class="es-c">azul</div><div class="ru-c">синий, голубой</div></div></div>
+    <div class="color"><div class="swatch" style="background:#F5C518"></div><div><div class="es-c">amarillo / amarilla</div><div class="ru-c">жёлтый</div></div></div>
+    <div class="color"><div class="swatch" style="background:#2E8B4A"></div><div><div class="es-c">verde</div><div class="ru-c">зелёный</div></div></div>
+    <div class="color"><div class="swatch" style="background:#FFFFFF;border:1px solid #ccc"></div><div><div class="es-c">blanco / blanca</div><div class="ru-c">белый</div></div></div>
+    <div class="color"><div class="swatch" style="background:#1A1613"></div><div><div class="es-c">negro / negra</div><div class="ru-c">чёрный</div></div></div>
+    <div class="color"><div class="swatch" style="background:#E67E22"></div><div><div class="es-c">naranja</div><div class="ru-c">оранжевый</div></div></div>
+    <div class="color"><div class="swatch" style="background:#F48FB1"></div><div><div class="es-c">rosa</div><div class="ru-c">розовый</div></div></div>
+    <div class="color"><div class="swatch" style="background:#7B2CBF"></div><div><div class="es-c">morado / morada</div><div class="ru-c">фиолетовый</div></div></div>
+    <div class="color"><div class="swatch" style="background:#8B5A2B"></div><div><div class="es-c">marrón</div><div class="ru-c">коричневый</div></div></div>
+    <div class="color"><div class="swatch" style="background:#9E9E9E"></div><div><div class="es-c">gris</div><div class="ru-c">серый</div></div></div>
+    <div class="color"><div class="swatch" style="background:#F5D6A0"></div><div><div class="es-c">beige</div><div class="ru-c">бежевый</div></div></div>
+  </div>
+
+  <div class="note">
+    <strong>Согласование с существительным.</strong> Цвета, оканчивающиеся на <em>-o</em>, меняют окончание по роду и числу: <em>el libro rojo</em> — <em>la casa roja</em> — <em>los libros rojos</em> — <em>las casas rojas</em>. <br>
+    Цвета на <em>-e</em> или согласную (<em>verde, azul, gris, marrón</em>) в роде не меняются: <em>el libro verde</em>, <em>la casa verde</em>. Во мн. ч. добавляем <em>-s</em> или <em>-es</em>.
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">La casa <em>blanca</em>.</div><div class="ru-s">Белый дом.</div></div>
+    <div class="ex"><div class="es-s">Los ojos <em>verdes</em>.</div><div class="ru-s">Зелёные глаза.</div></div>
+    <div class="ex"><div class="es-s">Un gato <em>negro</em> y un perro <em>marrón</em>.</div><div class="ru-s">Чёрный кот и коричневая собака.</div></div>
+    <div class="ex"><div class="es-s">Mi color favorito es el <em>azul</em>.</div><div class="ru-s">Мой любимый цвет — синий.</div></div>
+  </div>
+</section>
+
+<!-- 7. ЧАСТИ ЛИЦА -->
+<section id="cara">
+  <div class="sec-head">
+    <div class="sec-num">7</div>
+    <div class="sec-title">
+      <h2>Части лица</h2>
+      <div class="es">La cara</div>
+    </div>
+  </div>
+
+  <div class="vocab">
+    <div class="row"><span class="es-word">la cara</span><span class="ru-word">лицо</span></div>
+    <div class="row"><span class="es-word">la cabeza</span><span class="ru-word">голова</span></div>
+    <div class="row"><span class="es-word">el ojo · los ojos</span><span class="ru-word">глаз · глаза</span></div>
+    <div class="row"><span class="es-word">la ceja · las cejas</span><span class="ru-word">бровь · брови</span></div>
+    <div class="row"><span class="es-word">la pestaña · las pestañas</span><span class="ru-word">ресница · ресницы</span></div>
+    <div class="row"><span class="es-word">la nariz</span><span class="ru-word">нос</span></div>
+    <div class="row"><span class="es-word">la boca</span><span class="ru-word">рот</span></div>
+    <div class="row"><span class="es-word">el labio · los labios</span><span class="ru-word">губа · губы</span></div>
+    <div class="row"><span class="es-word">el diente · los dientes</span><span class="ru-word">зуб · зубы</span></div>
+    <div class="row"><span class="es-word">la lengua</span><span class="ru-word">язык</span></div>
+    <div class="row"><span class="es-word">la oreja · las orejas</span><span class="ru-word">ухо · уши</span></div>
+    <div class="row"><span class="es-word">la mejilla</span><span class="ru-word">щека</span></div>
+    <div class="row"><span class="es-word">la frente</span><span class="ru-word">лоб</span></div>
+    <div class="row"><span class="es-word">la barbilla</span><span class="ru-word">подбородок</span></div>
+    <div class="row"><span class="es-word">el pelo</span><span class="ru-word">волосы</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Tengo <em>los ojos azules</em>.</div><div class="ru-s">У меня синие глаза.</div></div>
+    <div class="ex"><div class="es-s">Ella tiene <em>el pelo largo</em>.</div><div class="ru-s">У неё длинные волосы.</div></div>
+    <div class="ex"><div class="es-s">Su nariz es <em>pequeña</em>.</div><div class="ru-s">Её/его нос маленький.</div></div>
+  </div>
+</section>
+
+<!-- 8. ЧАСТИ ТЕЛА -->
+<section id="cuerpo">
+  <div class="sec-head">
+    <div class="sec-num">8</div>
+    <div class="sec-title">
+      <h2>Части тела</h2>
+      <div class="es">El cuerpo</div>
+    </div>
+  </div>
+
+  <div class="vocab">
+    <div class="row"><span class="es-word">el cuerpo</span><span class="ru-word">тело</span></div>
+    <div class="row"><span class="es-word">el cuello</span><span class="ru-word">шея</span></div>
+    <div class="row"><span class="es-word">el hombro · los hombros</span><span class="ru-word">плечо · плечи</span></div>
+    <div class="row"><span class="es-word">el brazo · los brazos</span><span class="ru-word">рука (от плеча до кисти)</span></div>
+    <div class="row"><span class="es-word">el codo</span><span class="ru-word">локоть</span></div>
+    <div class="row"><span class="es-word">la mano · las manos</span><span class="ru-word">кисть руки</span></div>
+    <div class="row"><span class="es-word">el dedo · los dedos</span><span class="ru-word">палец · пальцы</span></div>
+    <div class="row"><span class="es-word">el pecho</span><span class="ru-word">грудь</span></div>
+    <div class="row"><span class="es-word">la espalda</span><span class="ru-word">спина</span></div>
+    <div class="row"><span class="es-word">el estómago / la barriga</span><span class="ru-word">живот</span></div>
+    <div class="row"><span class="es-word">la pierna · las piernas</span><span class="ru-word">нога (целиком)</span></div>
+    <div class="row"><span class="es-word">la rodilla</span><span class="ru-word">колено</span></div>
+    <div class="row"><span class="es-word">el pie · los pies</span><span class="ru-word">стопа · стопы</span></div>
+    <div class="row"><span class="es-word">el corazón</span><span class="ru-word">сердце</span></div>
+  </div>
+
+  <div class="note">
+    <strong>Внимание:</strong> <em>la mano</em> — исключение! Кончается на <em>-o</em>, но <strong>женского рода</strong>. Поэтому — <em>la mano derecha</em> (правая рука), <em>las manos</em>.
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Me duele <em>la cabeza</em>.</div><div class="ru-s">У меня болит голова.</div></div>
+    <div class="ex"><div class="es-s">Tengo dos <em>brazos</em> y dos <em>piernas</em>.</div><div class="ru-s">У меня две руки и две ноги.</div></div>
+    <div class="ex"><div class="es-s">La mano tiene cinco <em>dedos</em>.</div><div class="ru-s">На руке пять пальцев.</div></div>
+  </div>
+</section>
+
+<!-- 9. КОМНАТА -->
+<section id="habitacion">
+  <div class="sec-head">
+    <div class="sec-num">9</div>
+    <div class="sec-title">
+      <h2>Комната</h2>
+      <div class="es">La habitación</div>
+    </div>
+  </div>
+
+  <div class="vocab">
+    <div class="row"><span class="es-word">la habitación / el cuarto</span><span class="ru-word">комната</span></div>
+    <div class="row"><span class="es-word">la puerta</span><span class="ru-word">дверь</span></div>
+    <div class="row"><span class="es-word">la ventana</span><span class="ru-word">окно</span></div>
+    <div class="row"><span class="es-word">la pared</span><span class="ru-word">стена</span></div>
+    <div class="row"><span class="es-word">el techo</span><span class="ru-word">потолок</span></div>
+    <div class="row"><span class="es-word">el suelo</span><span class="ru-word">пол</span></div>
+    <div class="row"><span class="es-word">la cama</span><span class="ru-word">кровать</span></div>
+    <div class="row"><span class="es-word">la mesa</span><span class="ru-word">стол</span></div>
+    <div class="row"><span class="es-word">la silla</span><span class="ru-word">стул</span></div>
+    <div class="row"><span class="es-word">el sillón</span><span class="ru-word">кресло</span></div>
+    <div class="row"><span class="es-word">el sofá</span><span class="ru-word">диван</span></div>
+    <div class="row"><span class="es-word">el armario</span><span class="ru-word">шкаф</span></div>
+    <div class="row"><span class="es-word">la estantería</span><span class="ru-word">стеллаж, полки</span></div>
+    <div class="row"><span class="es-word">la lámpara</span><span class="ru-word">лампа</span></div>
+    <div class="row"><span class="es-word">la alfombra</span><span class="ru-word">ковёр</span></div>
+    <div class="row"><span class="es-word">el espejo</span><span class="ru-word">зеркало</span></div>
+    <div class="row"><span class="es-word">el cuadro</span><span class="ru-word">картина</span></div>
+    <div class="row"><span class="es-word">la cortina</span><span class="ru-word">занавеска, штора</span></div>
+    <div class="row"><span class="es-word">el reloj</span><span class="ru-word">часы</span></div>
+    <div class="row"><span class="es-word">la almohada</span><span class="ru-word">подушка</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">En mi habitación hay <em>una cama</em>, <em>una mesa</em> y <em>dos sillas</em>.</div><div class="ru-s">В моей комнате есть кровать, стол и два стула.</div></div>
+    <div class="ex"><div class="es-s"><em>El cuadro</em> está en <em>la pared</em>.</div><div class="ru-s">Картина на стене.</div></div>
+    <div class="ex"><div class="es-s"><em>La lámpara</em> está sobre <em>la mesa</em>.</div><div class="ru-s">Лампа стоит на столе.</div></div>
+  </div>
+</section>
+
+<!-- 10. ЛЮДИ -->
+<section id="personas">
+  <div class="sec-head">
+    <div class="sec-num">10</div>
+    <div class="sec-title">
+      <h2>Люди</h2>
+      <div class="es">Las personas · la familia</div>
+    </div>
+  </div>
+
+  <h3>Общее</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">la persona</span><span class="ru-word">человек</span></div>
+    <div class="row"><span class="es-word">la gente</span><span class="ru-word">люди <span class="pron">(ед. ч.!)</span></span></div>
+    <div class="row"><span class="es-word">el hombre</span><span class="ru-word">мужчина</span></div>
+    <div class="row"><span class="es-word">la mujer</span><span class="ru-word">женщина</span></div>
+    <div class="row"><span class="es-word">el niño · la niña</span><span class="ru-word">мальчик · девочка, ребёнок</span></div>
+    <div class="row"><span class="es-word">el chico · la chica</span><span class="ru-word">парень · девушка</span></div>
+    <div class="row"><span class="es-word">el amigo · la amiga</span><span class="ru-word">друг · подруга</span></div>
+    <div class="row"><span class="es-word">el vecino · la vecina</span><span class="ru-word">сосед · соседка</span></div>
+  </div>
+
+  <h3>Семья <span class="ru">— la familia</span></h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">la familia</span><span class="ru-word">семья</span></div>
+    <div class="row"><span class="es-word">el padre · la madre</span><span class="ru-word">отец · мать</span></div>
+    <div class="row"><span class="es-word">el papá · la mamá</span><span class="ru-word">папа · мама</span></div>
+    <div class="row"><span class="es-word">los padres</span><span class="ru-word">родители</span></div>
+    <div class="row"><span class="es-word">el hijo · la hija</span><span class="ru-word">сын · дочь</span></div>
+    <div class="row"><span class="es-word">el hermano · la hermana</span><span class="ru-word">брат · сестра</span></div>
+    <div class="row"><span class="es-word">el abuelo · la abuela</span><span class="ru-word">дедушка · бабушка</span></div>
+    <div class="row"><span class="es-word">el nieto · la nieta</span><span class="ru-word">внук · внучка</span></div>
+    <div class="row"><span class="es-word">el tío · la tía</span><span class="ru-word">дядя · тётя</span></div>
+    <div class="row"><span class="es-word">el primo · la prima</span><span class="ru-word">двоюродный брат · двоюродная сестра</span></div>
+    <div class="row"><span class="es-word">el marido · la esposa</span><span class="ru-word">муж · жена</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Mi <em>madre</em> se llama Ana.</div><div class="ru-s">Мою маму зовут Анна.</div></div>
+    <div class="ex"><div class="es-s">Tengo un <em>hermano</em> y dos <em>hermanas</em>.</div><div class="ru-s">У меня один брат и две сестры.</div></div>
+    <div class="ex"><div class="es-s"><em>La familia</em> de María es grande.</div><div class="ru-s">Семья Марии большая.</div></div>
+  </div>
+</section>
+
+<!-- 11. ЖИВОТНЫЕ -->
+<section id="animales">
+  <div class="sec-head">
+    <div class="sec-num">11</div>
+    <div class="sec-title">
+      <h2>Животные</h2>
+      <div class="es">Los animales</div>
+    </div>
+  </div>
+
+  <h3>Домашние <span class="ru">— animales domésticos</span></h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">el perro · la perra</span><span class="ru-word">пёс · собака</span></div>
+    <div class="row"><span class="es-word">el gato · la gata</span><span class="ru-word">кот · кошка</span></div>
+    <div class="row"><span class="es-word">el pez · los peces</span><span class="ru-word">рыба · рыбы</span></div>
+    <div class="row"><span class="es-word">el pájaro</span><span class="ru-word">птица</span></div>
+    <div class="row"><span class="es-word">el conejo</span><span class="ru-word">кролик</span></div>
+    <div class="row"><span class="es-word">el hámster</span><span class="ru-word">хомяк</span></div>
+    <div class="row"><span class="es-word">la tortuga</span><span class="ru-word">черепаха</span></div>
+  </div>
+
+  <h3>На ферме <span class="ru">— en la granja</span></h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">la vaca</span><span class="ru-word">корова</span></div>
+    <div class="row"><span class="es-word">el caballo</span><span class="ru-word">лошадь</span></div>
+    <div class="row"><span class="es-word">el cerdo</span><span class="ru-word">свинья</span></div>
+    <div class="row"><span class="es-word">la oveja</span><span class="ru-word">овца</span></div>
+    <div class="row"><span class="es-word">la cabra</span><span class="ru-word">коза</span></div>
+    <div class="row"><span class="es-word">la gallina · el gallo</span><span class="ru-word">курица · петух</span></div>
+    <div class="row"><span class="es-word">el pato</span><span class="ru-word">утка</span></div>
+    <div class="row"><span class="es-word">el ratón</span><span class="ru-word">мышь</span></div>
+  </div>
+
+  <h3>Дикие <span class="ru">— salvajes</span></h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">el león</span><span class="ru-word">лев</span></div>
+    <div class="row"><span class="es-word">el tigre</span><span class="ru-word">тигр</span></div>
+    <div class="row"><span class="es-word">el elefante</span><span class="ru-word">слон</span></div>
+    <div class="row"><span class="es-word">el oso</span><span class="ru-word">медведь</span></div>
+    <div class="row"><span class="es-word">el lobo</span><span class="ru-word">волк</span></div>
+    <div class="row"><span class="es-word">el zorro</span><span class="ru-word">лиса</span></div>
+    <div class="row"><span class="es-word">el mono</span><span class="ru-word">обезьяна</span></div>
+    <div class="row"><span class="es-word">la jirafa</span><span class="ru-word">жираф</span></div>
+    <div class="row"><span class="es-word">la cebra</span><span class="ru-word">зебра</span></div>
+    <div class="row"><span class="es-word">la serpiente</span><span class="ru-word">змея</span></div>
+    <div class="row"><span class="es-word">el águila</span><span class="ru-word">орёл</span></div>
+    <div class="row"><span class="es-word">el delfín</span><span class="ru-word">дельфин</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Tengo un <em>perro</em> y dos <em>gatos</em>.</div><div class="ru-s">У меня собака и две кошки.</div></div>
+    <div class="ex"><div class="es-s">El <em>león</em> es un animal grande y fuerte.</div><div class="ru-s">Лев — большое и сильное животное.</div></div>
+    <div class="ex"><div class="es-s">Los <em>peces</em> viven en el agua.</div><div class="ru-s">Рыбы живут в воде.</div></div>
+  </div>
+</section>
+
+<!-- 12. ДЕРЕВНЯ, СТРАНА, ГОРОД -->
+<section id="lugares">
+  <div class="sec-head">
+    <div class="sec-num">12</div>
+    <div class="sec-title">
+      <h2>Деревня, город, страна</h2>
+      <div class="es">Pueblo, ciudad, país</div>
+    </div>
+  </div>
+
+  <div class="vocab">
+    <div class="row"><span class="es-word">el pueblo</span><span class="ru-word">деревня, посёлок</span></div>
+    <div class="row"><span class="es-word">la aldea</span><span class="ru-word">маленькая деревня</span></div>
+    <div class="row"><span class="es-word">el campo</span><span class="ru-word">сельская местность, деревня (как противоп. городу)</span></div>
+    <div class="row"><span class="es-word">la ciudad</span><span class="ru-word">город</span></div>
+    <div class="row"><span class="es-word">la capital</span><span class="ru-word">столица</span></div>
+    <div class="row"><span class="es-word">el país</span><span class="ru-word">страна</span></div>
+    <div class="row"><span class="es-word">el barrio</span><span class="ru-word">район (в городе)</span></div>
+    <div class="row"><span class="es-word">la calle</span><span class="ru-word">улица</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Vivo en un <em>pueblo</em> pequeño.</div><div class="ru-s">Я живу в маленькой деревне.</div></div>
+    <div class="ex"><div class="es-s">Madrid es una <em>ciudad</em> grande.</div><div class="ru-s">Мадрид — большой город.</div></div>
+    <div class="ex"><div class="es-s">Moscú es la <em>capital</em> de Rusia.</div><div class="ru-s">Москва — столица России.</div></div>
+    <div class="ex"><div class="es-s">España es un <em>país</em> bonito.</div><div class="ru-s">Испания — красивая страна.</div></div>
+    <div class="ex"><div class="es-s">Me gusta el <em>campo</em> más que la <em>ciudad</em>.</div><div class="ru-s">Мне больше нравится деревня, чем город.</div></div>
+  </div>
+</section>
+
+<!-- 13. СТРАНЫ И ФЛАГИ -->
+<section id="paises">
+  <div class="sec-head">
+    <div class="sec-num">13</div>
+    <div class="sec-title">
+      <h2>Страны и флаги</h2>
+      <div class="es">Países y banderas</div>
+    </div>
+  </div>
+
+  <div class="countries">
+    <div class="country"><div class="flag">🇪🇸</div><div><div class="es-c">España</div><div class="ru-c">Испания</div></div></div>
+    <div class="country"><div class="flag">🇷🇺</div><div><div class="es-c">Rusia</div><div class="ru-c">Россия</div></div></div>
+    <div class="country"><div class="flag">🇫🇷</div><div><div class="es-c">Francia</div><div class="ru-c">Франция</div></div></div>
+    <div class="country"><div class="flag">🇮🇹</div><div><div class="es-c">Italia</div><div class="ru-c">Италия</div></div></div>
+    <div class="country"><div class="flag">🇩🇪</div><div><div class="es-c">Alemania</div><div class="ru-c">Германия</div></div></div>
+    <div class="country"><div class="flag"><span class="england" aria-label="Флаг Англии"></span></div><div><div class="es-c">Inglaterra</div><div class="ru-c">Англия</div></div></div>
+    <div class="country"><div class="flag">🇺🇸</div><div><div class="es-c">Estados Unidos</div><div class="ru-c">США</div></div></div>
+    <div class="country"><div class="flag">🇲🇽</div><div><div class="es-c">México</div><div class="ru-c">Мексика</div></div></div>
+    <div class="country"><div class="flag">🇦🇷</div><div><div class="es-c">Argentina</div><div class="ru-c">Аргентина</div></div></div>
+    <div class="country"><div class="flag">🇧🇷</div><div><div class="es-c">Brasil</div><div class="ru-c">Бразилия</div></div></div>
+    <div class="country"><div class="flag">🇵🇹</div><div><div class="es-c">Portugal</div><div class="ru-c">Португалия</div></div></div>
+    <div class="country"><div class="flag">🇨🇺</div><div><div class="es-c">Cuba</div><div class="ru-c">Куба</div></div></div>
+    <div class="country"><div class="flag">🇨🇴</div><div><div class="es-c">Colombia</div><div class="ru-c">Колумбия</div></div></div>
+    <div class="country"><div class="flag">🇨🇱</div><div><div class="es-c">Chile</div><div class="ru-c">Чили</div></div></div>
+    <div class="country"><div class="flag">🇵🇪</div><div><div class="es-c">Perú</div><div class="ru-c">Перу</div></div></div>
+    <div class="country"><div class="flag">🇨🇳</div><div><div class="es-c">China</div><div class="ru-c">Китай</div></div></div>
+    <div class="country"><div class="flag">🇯🇵</div><div><div class="es-c">Japón</div><div class="ru-c">Япония</div></div></div>
+    <div class="country"><div class="flag">🇰🇷</div><div><div class="es-c">Corea del Sur</div><div class="ru-c">Южная Корея</div></div></div>
+  </div>
+
+  <h3>Национальности <span class="ru">— nacionalidades</span></h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">español · española</span><span class="ru-word">испанец · испанка</span></div>
+    <div class="row"><span class="es-word">ruso · rusa</span><span class="ru-word">русский · русская</span></div>
+    <div class="row"><span class="es-word">francés · francesa</span><span class="ru-word">француз · француженка</span></div>
+    <div class="row"><span class="es-word">italiano · italiana</span><span class="ru-word">итальянец · итальянка</span></div>
+    <div class="row"><span class="es-word">alemán · alemana</span><span class="ru-word">немец · немка</span></div>
+    <div class="row"><span class="es-word">inglés · inglesa</span><span class="ru-word">англичанин · англичанка</span></div>
+    <div class="row"><span class="es-word">mexicano · mexicana</span><span class="ru-word">мексиканец · мексиканка</span></div>
+    <div class="row"><span class="es-word">estadounidense</span><span class="ru-word">американец / американка</span></div>
+    <div class="row"><span class="es-word">chino · china</span><span class="ru-word">китаец · китаянка</span></div>
+    <div class="row"><span class="es-word">japonés · japonesa</span><span class="ru-word">японец · японка</span></div>
+  </div>
+
+  <div class="note">
+    <strong>Названия стран пишутся с большой буквы</strong>, а национальности — с маленькой: <em>España</em> — <em>español</em>, <em>Rusia</em> — <em>ruso</em>. Языки тоже с маленькой: <em>hablo español</em> (я говорю по-испански).
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Soy de <em>Rusia</em>. Soy <em>rusa</em>.</div><div class="ru-s">Я из России. Я русская.</div></div>
+    <div class="ex"><div class="es-s">Ana es <em>española</em> y vive en Madrid.</div><div class="ru-s">Анна испанка и живёт в Мадриде.</div></div>
+    <div class="ex"><div class="es-s">La <em>bandera</em> de España es roja y amarilla.</div><div class="ru-s">Флаг Испании красно-жёлтый.</div></div>
+  </div>
+</section>
+
+<!-- 14. ПРЕДЛОГ EN -->
+<section id="preposicion">
+  <div class="sec-head">
+    <div class="sec-num">14</div>
+    <div class="sec-title">
+      <h2>Предлог «в»</h2>
+      <div class="es">La preposición <em>en</em></div>
+    </div>
+  </div>
+
+  <p>Одно короткое слово <em>en</em> покрывает и русское <strong>«в»</strong>, и <strong>«на»</strong> — везде, где речь про местонахождение.</p>
+
+  <h3>Значения</h3>
+  <div class="vocab single">
+    <div class="row"><span class="es-word"><em>en</em> + место (внутри)</span><span class="ru-word"><em>en casa</em> — дома, <em>en la habitación</em> — в комнате</span></div>
+    <div class="row"><span class="es-word"><em>en</em> + город / страна</span><span class="ru-word"><em>en Moscú</em> — в Москве, <em>en España</em> — в Испании</span></div>
+    <div class="row"><span class="es-word"><em>en</em> + поверхность (на)</span><span class="ru-word"><em>en la mesa</em> — на столе, <em>en la pared</em> — на стене</span></div>
+    <div class="row"><span class="es-word"><em>en</em> + транспорт</span><span class="ru-word"><em>en coche</em> — на машине, <em>en tren</em> — на поезде</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Estoy <em>en</em> casa.</div><div class="ru-s">Я дома.</div></div>
+    <div class="ex"><div class="es-s">Vivo <em>en</em> Moscú.</div><div class="ru-s">Я живу в Москве.</div></div>
+    <div class="ex"><div class="es-s">El libro está <em>en</em> la mesa.</div><div class="ru-s">Книга на столе.</div></div>
+    <div class="ex"><div class="es-s">Trabajo <em>en</em> una escuela.</div><div class="ru-s">Я работаю в школе.</div></div>
+    <div class="ex"><div class="es-s">Ana está <em>en</em> la habitación.</div><div class="ru-s">Анна в комнате.</div></div>
+    <div class="ex"><div class="es-s">Voy <em>en</em> coche.</div><div class="ru-s">Я еду на машине.</div></div>
+    <div class="ex"><div class="es-s">El gato está <em>en</em> la silla.</div><div class="ru-s">Кот на стуле.</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Полезно рядом:</strong> <em>sobre</em> — на (над), <em>debajo de</em> — под, <em>al lado de</em> — рядом с, <em>entre</em> — между.
+  </div>
+</section>
+
+<!-- 15. TENER -->
+<section id="tener">
+  <div class="sec-head">
+    <div class="sec-num">15</div>
+    <div class="sec-title">
+      <h2>У меня есть</h2>
+      <div class="es">El verbo <em>tener</em></div>
+    </div>
+  </div>
+
+  <p>Глагол <em>tener</em> — «иметь». Русское «у меня есть» по-испански говорится просто: <strong>tengo</strong> + предмет.</p>
+
+  <h3>Спряжение <span class="ru">— настоящее время</span></h3>
+  <div class="conjug">
+    <div class="h">Местоимение</div><div class="h">Форма</div><div class="h">Перевод</div>
+    <div class="c">yo</div><div class="c es">tengo</div><div class="c">у меня есть</div>
+    <div class="c">tú</div><div class="c es">tienes</div><div class="c">у тебя есть</div>
+    <div class="c">él / ella / usted</div><div class="c es">tiene</div><div class="c">у него / неё / Вас есть</div>
+    <div class="c">nosotros / nosotras</div><div class="c es">tenemos</div><div class="c">у нас есть</div>
+    <div class="c">vosotros / vosotras</div><div class="c es">tenéis</div><div class="c">у вас есть</div>
+    <div class="c">ellos / ellas / ustedes</div><div class="c es">tienen</div><div class="c">у них / у Вас (мн.) есть</div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s"><em>Tengo</em> un perro.</div><div class="ru-s">У меня есть собака.</div></div>
+    <div class="ex"><div class="es-s"><em>Tengo</em> dos hermanos.</div><div class="ru-s">У меня два брата.</div></div>
+    <div class="ex"><div class="es-s">¿<em>Tienes</em> un lápiz?</div><div class="ru-s">У тебя есть карандаш?</div></div>
+    <div class="ex"><div class="es-s">Ella <em>tiene</em> los ojos verdes.</div><div class="ru-s">У неё зелёные глаза.</div></div>
+    <div class="ex"><div class="es-s">Nosotros <em>tenemos</em> una casa grande.</div><div class="ru-s">У нас большой дом.</div></div>
+    <div class="ex"><div class="es-s">Ellos <em>tienen</em> tres gatos.</div><div class="ru-s">У них три кошки.</div></div>
+  </div>
+
+  <h3>Возраст <span class="ru">— tener + años</span></h3>
+  <p>В испанском возраст выражается через <em>tener</em>, а не «быть»: буквально «иметь столько-то лет».</p>
+  <div class="examples">
+    <div class="ex"><div class="es-s"><em>Tengo</em> diecinueve <em>años</em>.</div><div class="ru-s">Мне 19 лет.</div></div>
+    <div class="ex"><div class="es-s">¿Cuántos años <em>tienes</em>?</div><div class="ru-s">Сколько тебе лет?</div></div>
+    <div class="ex"><div class="es-s">Mi hermana <em>tiene</em> ocho <em>años</em>.</div><div class="ru-s">Моей сестре 8 лет.</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Отрицание:</strong> добавляем <em>no</em> перед глаголом. <em>No tengo hermanos.</em> — У меня нет братьев/сестёр. <br>
+    <strong>Вопрос:</strong> порядок слов часто не меняется, добавляем <em>¿…?</em>. <em>¿Tienes tiempo?</em> — У тебя есть время?
+  </div>
+</section>
+
+<!-- 16. ДНИ НЕДЕЛИ -->
+<section id="dias">
+  <div class="sec-head">
+    <div class="sec-num">16</div>
+    <div class="sec-title">
+      <h2>Дни недели</h2>
+      <div class="es">Los días de la semana</div>
+    </div>
+  </div>
+
+  <p>Дни недели в испанском пишутся с <strong>маленькой буквы</strong> (кроме начала предложения). Неделя начинается с понедельника.</p>
+
+  <div class="grid-mini">
+    <div class="cell"><span class="num">1</span><span class="word">lunes</span></div>
+    <div class="cell"><span class="num">2</span><span class="word">martes</span></div>
+    <div class="cell"><span class="num">3</span><span class="word">miércoles</span></div>
+    <div class="cell"><span class="num">4</span><span class="word">jueves</span></div>
+    <div class="cell"><span class="num">5</span><span class="word">viernes</span></div>
+    <div class="cell"><span class="num">6</span><span class="word">sábado</span></div>
+    <div class="cell"><span class="num">7</span><span class="word">domingo</span></div>
+  </div>
+
+  <div class="vocab single">
+    <div class="row"><span class="es-word">el lunes</span><span class="ru-word">понедельник</span></div>
+    <div class="row"><span class="es-word">el martes</span><span class="ru-word">вторник</span></div>
+    <div class="row"><span class="es-word">el miércoles</span><span class="ru-word">среда</span></div>
+    <div class="row"><span class="es-word">el jueves</span><span class="ru-word">четверг</span></div>
+    <div class="row"><span class="es-word">el viernes</span><span class="ru-word">пятница</span></div>
+    <div class="row"><span class="es-word">el sábado</span><span class="ru-word">суббота</span></div>
+    <div class="row"><span class="es-word">el domingo</span><span class="ru-word">воскресенье</span></div>
+  </div>
+
+  <div class="note">
+    <strong>Артикль:</strong> обычно с определённым артиклем <em>el</em>: <em>el lunes</em> — в понедельник. Во мн. ч. <em>los lunes</em> — по понедельникам. <br>
+    <strong>Выходные:</strong> <em>el fin de semana</em> — выходные.
+  </div>
+
+  <h3>Полезные слова</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">hoy</span><span class="ru-word">сегодня</span></div>
+    <div class="row"><span class="es-word">ayer</span><span class="ru-word">вчера</span></div>
+    <div class="row"><span class="es-word">mañana</span><span class="ru-word">завтра</span></div>
+    <div class="row"><span class="es-word">pasado mañana</span><span class="ru-word">послезавтра</span></div>
+    <div class="row"><span class="es-word">anteayer</span><span class="ru-word">позавчера</span></div>
+    <div class="row"><span class="es-word">la semana</span><span class="ru-word">неделя</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Hoy es <em>lunes</em>.</div><div class="ru-s">Сегодня понедельник.</div></div>
+    <div class="ex"><div class="es-s">Mañana es <em>martes</em>.</div><div class="ru-s">Завтра вторник.</div></div>
+    <div class="ex"><div class="es-s">El <em>sábado</em> voy al cine.</div><div class="ru-s">В субботу я иду в кино.</div></div>
+    <div class="ex"><div class="es-s">Los <em>domingos</em> descanso.</div><div class="ru-s">По воскресеньям я отдыхаю.</div></div>
+  </div>
+</section>
+
+<!-- 17. МЕСЯЦЫ -->
+<section id="meses">
+  <div class="sec-head">
+    <div class="sec-num">17</div>
+    <div class="sec-title">
+      <h2>Месяцы</h2>
+      <div class="es">Los meses del año</div>
+    </div>
+  </div>
+
+  <p>Месяцы тоже пишутся с <strong>маленькой буквы</strong>.</p>
+
+  <div class="grid-mini">
+    <div class="cell"><span class="num">1</span><span class="word">enero</span></div>
+    <div class="cell"><span class="num">2</span><span class="word">febrero</span></div>
+    <div class="cell"><span class="num">3</span><span class="word">marzo</span></div>
+    <div class="cell"><span class="num">4</span><span class="word">abril</span></div>
+    <div class="cell"><span class="num">5</span><span class="word">mayo</span></div>
+    <div class="cell"><span class="num">6</span><span class="word">junio</span></div>
+    <div class="cell"><span class="num">7</span><span class="word">julio</span></div>
+    <div class="cell"><span class="num">8</span><span class="word">agosto</span></div>
+    <div class="cell"><span class="num">9</span><span class="word">septiembre</span></div>
+    <div class="cell"><span class="num">10</span><span class="word">octubre</span></div>
+    <div class="cell"><span class="num">11</span><span class="word">noviembre</span></div>
+    <div class="cell"><span class="num">12</span><span class="word">diciembre</span></div>
+  </div>
+
+  <div class="vocab single">
+    <div class="row"><span class="es-word">enero</span><span class="ru-word">январь</span></div>
+    <div class="row"><span class="es-word">febrero</span><span class="ru-word">февраль</span></div>
+    <div class="row"><span class="es-word">marzo</span><span class="ru-word">март</span></div>
+    <div class="row"><span class="es-word">abril</span><span class="ru-word">апрель</span></div>
+    <div class="row"><span class="es-word">mayo</span><span class="ru-word">май</span></div>
+    <div class="row"><span class="es-word">junio</span><span class="ru-word">июнь</span></div>
+    <div class="row"><span class="es-word">julio</span><span class="ru-word">июль</span></div>
+    <div class="row"><span class="es-word">agosto</span><span class="ru-word">август</span></div>
+    <div class="row"><span class="es-word">septiembre</span><span class="ru-word">сентябрь</span></div>
+    <div class="row"><span class="es-word">octubre</span><span class="ru-word">октябрь</span></div>
+    <div class="row"><span class="es-word">noviembre</span><span class="ru-word">ноябрь</span></div>
+    <div class="row"><span class="es-word">diciembre</span><span class="ru-word">декабрь</span></div>
+  </div>
+
+  <div class="note">
+    <strong>Как сказать дату:</strong> <em>el 5 de mayo</em> — 5 мая. Месяц без артикля. <br>
+    <strong>Времена года:</strong> <em>la primavera</em> (весна), <em>el verano</em> (лето), <em>el otoño</em> (осень), <em>el invierno</em> (зима).
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Mi cumpleaños es en <em>marzo</em>.</div><div class="ru-s">Мой день рождения в марте.</div></div>
+    <div class="ex"><div class="es-s">Hoy es el 10 de <em>agosto</em>.</div><div class="ru-s">Сегодня 10 августа.</div></div>
+    <div class="ex"><div class="es-s">En <em>diciembre</em> hace frío.</div><div class="ru-s">В декабре холодно.</div></div>
+    <div class="ex"><div class="es-s">El año tiene doce <em>meses</em>.</div><div class="ru-s">В году двенадцать месяцев.</div></div>
+  </div>
+</section>
+
+<!-- 18. ЧИСЛА > 100 -->
+<section id="numeros-grandes">
+  <div class="sec-head">
+    <div class="sec-num">18</div>
+    <div class="sec-title">
+      <h2>Числа больше 100</h2>
+      <div class="es">Números mayores de 100</div>
+    </div>
+  </div>
+
+  <h3>Сотни <span class="ru">— las centenas</span></h3>
+  <div class="grid-mini">
+    <div class="cell"><span class="num">100</span><span class="word">cien</span></div>
+    <div class="cell"><span class="num">101</span><span class="word">ciento uno</span></div>
+    <div class="cell"><span class="num">200</span><span class="word">doscientos</span></div>
+    <div class="cell"><span class="num">300</span><span class="word">trescientos</span></div>
+    <div class="cell"><span class="num">400</span><span class="word">cuatrocientos</span></div>
+    <div class="cell"><span class="num">500</span><span class="word">quinientos</span></div>
+    <div class="cell"><span class="num">600</span><span class="word">seiscientos</span></div>
+    <div class="cell"><span class="num">700</span><span class="word">setecientos</span></div>
+    <div class="cell"><span class="num">800</span><span class="word">ochocientos</span></div>
+    <div class="cell"><span class="num">900</span><span class="word">novecientos</span></div>
+  </div>
+
+  <div class="note">
+    <strong>cien</strong> — только ровно 100. Если дальше есть цифры — <em>ciento</em>: <em>ciento cinco</em> (105), <em>ciento veinte</em> (120). <br>
+    Сотни согласуются по роду: <em>doscientos libros</em>, <em>doscientas casas</em>.
+  </div>
+
+  <h3>Тысячи и больше</h3>
+  <div class="vocab single">
+    <div class="row"><span class="es-word">mil</span><span class="ru-word">1000</span></div>
+    <div class="row"><span class="es-word">dos mil</span><span class="ru-word">2000</span></div>
+    <div class="row"><span class="es-word">mil cien</span><span class="ru-word">1100</span></div>
+    <div class="row"><span class="es-word">un millón</span><span class="ru-word">1 000 000</span></div>
+    <div class="row"><span class="es-word">dos millones</span><span class="ru-word">2 000 000</span></div>
+  </div>
+
+  <div class="note">
+    <strong>mil</strong> не меняется: <em>mil</em>, <em>dos mil</em>, <em>tres mil</em>… <br>
+    <strong>millón</strong> — существительное, поэтому <em>un millón de</em> + существительное: <em>un millón de personas</em>.
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Tengo <em>ciento cincuenta</em> euros.</div><div class="ru-s">У меня 150 евро.</div></div>
+    <div class="ex"><div class="es-s">El libro cuesta <em>doscientos</em> euros.</div><div class="ru-s">Книга стоит 200 евро.</div></div>
+    <div class="ex"><div class="es-s">Hay <em>mil</em> estudiantes en la universidad.</div><div class="ru-s">В университете тысяча студентов.</div></div>
+    <div class="ex"><div class="es-s">Madrid tiene más de <em>tres millones</em> de habitantes.</div><div class="ru-s">В Мадриде больше трёх миллионов жителей.</div></div>
+  </div>
+</section>
+
+<!-- 19. НАПРАВЛЕНИЯ -->
+<section id="direcciones">
+  <div class="sec-head">
+    <div class="sec-num">19</div>
+    <div class="sec-title">
+      <h2>Направления</h2>
+      <div class="es">Direcciones y ubicación</div>
+    </div>
+  </div>
+
+  <h3>Здесь / там <span class="ru">— aquí, allí</span></h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">aquí</span><span class="ru-word">здесь, сюда</span></div>
+    <div class="row"><span class="es-word">allí / allá</span><span class="ru-word">там, туда</span></div>
+    <div class="row"><span class="es-word">ahí</span><span class="ru-word">там (ближе, чем allí)</span></div>
+    <div class="row"><span class="es-word">cerca</span><span class="ru-word">близко</span></div>
+    <div class="row"><span class="es-word">lejos</span><span class="ru-word">далеко</span></div>
+  </div>
+
+  <h3>Стороны <span class="ru">— derecha, izquierda</span></h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">a la derecha</span><span class="ru-word">направо, справа</span></div>
+    <div class="row"><span class="es-word">a la izquierda</span><span class="ru-word">налево, слева</span></div>
+    <div class="row"><span class="es-word">recto / derecho</span><span class="ru-word">прямо</span></div>
+    <div class="row"><span class="es-word">adelante</span><span class="ru-word">вперёд</span></div>
+    <div class="row"><span class="es-word">atrás</span><span class="ru-word">назад</span></div>
+    <div class="row"><span class="es-word">arriba</span><span class="ru-word">вверх, наверху</span></div>
+    <div class="row"><span class="es-word">abajo</span><span class="ru-word">вниз, внизу</span></div>
+  </div>
+
+  <h3>Предлоги места</h3>
+  <div class="vocab single">
+    <div class="row"><span class="es-word">al lado de</span><span class="ru-word">рядом с</span></div>
+    <div class="row"><span class="es-word">delante de</span><span class="ru-word">перед</span></div>
+    <div class="row"><span class="es-word">detrás de</span><span class="ru-word">за, позади</span></div>
+    <div class="row"><span class="es-word">entre</span><span class="ru-word">между</span></div>
+    <div class="row"><span class="es-word">sobre / encima de</span><span class="ru-word">на, над</span></div>
+    <div class="row"><span class="es-word">debajo de</span><span class="ru-word">под</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">El libro está <em>aquí</em>.</div><div class="ru-s">Книга здесь.</div></div>
+    <div class="ex"><div class="es-s">Gira a la <em>derecha</em>.</div><div class="ru-s">Поверни направо.</div></div>
+    <div class="ex"><div class="es-s">La escuela está a la <em>izquierda</em>.</div><div class="ru-s">Школа слева.</div></div>
+    <div class="ex"><div class="es-s">Ve <em>recto</em> y después a la izquierda.</div><div class="ru-s">Иди прямо, потом налево.</div></div>
+    <div class="ex"><div class="es-s">El gato está <em>debajo de</em> la mesa.</div><div class="ru-s">Кот под столом.</div></div>
+    <div class="ex"><div class="es-s">Vivo <em>cerca de</em> la estación.</div><div class="ru-s">Я живу рядом с вокзалом.</div></div>
+  </div>
+</section>
+
+<!-- 20. ПРИЛАГАТЕЛЬНЫЕ -->
+<section id="adjetivos">
+  <div class="sec-head">
+    <div class="sec-num">20</div>
+    <div class="sec-title">
+      <h2>Прилагательные</h2>
+      <div class="es">Los adjetivos principales</div>
+    </div>
+  </div>
+
+  <p>Прилагательные согласуются с существительным по <strong>роду</strong> и <strong>числу</strong>. Обычно стоят <em>после</em> существительного.</p>
+
+  <h3>Размер и внешность</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">grande</span><span class="ru-word">большой</span></div>
+    <div class="row"><span class="es-word">pequeño / pequeña</span><span class="ru-word">маленький</span></div>
+    <div class="row"><span class="es-word">alto / alta</span><span class="ru-word">высокий</span></div>
+    <div class="row"><span class="es-word">bajo / baja</span><span class="ru-word">низкий, низкого роста</span></div>
+    <div class="row"><span class="es-word">largo / larga</span><span class="ru-word">длинный</span></div>
+    <div class="row"><span class="es-word">corto / corta</span><span class="ru-word">короткий</span></div>
+    <div class="row"><span class="es-word">gordo / gorda</span><span class="ru-word">толстый</span></div>
+    <div class="row"><span class="es-word">delgado / delgada</span><span class="ru-word">худой, тонкий</span></div>
+  </div>
+
+  <h3>Красота и качество</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">bonito / bonita</span><span class="ru-word">красивый, милый</span></div>
+    <div class="row"><span class="es-word">hermoso / hermosa</span><span class="ru-word">прекрасный</span></div>
+    <div class="row"><span class="es-word">feo / fea</span><span class="ru-word">некрасивый</span></div>
+    <div class="row"><span class="es-word">bueno / buena</span><span class="ru-word">хороший</span></div>
+    <div class="row"><span class="es-word">malo / mala</span><span class="ru-word">плохой</span></div>
+    <div class="row"><span class="es-word">nuevo / nueva</span><span class="ru-word">новый</span></div>
+    <div class="row"><span class="es-word">viejo / vieja</span><span class="ru-word">старый</span></div>
+    <div class="row"><span class="es-word">joven</span><span class="ru-word">молодой</span></div>
+  </div>
+
+  <h3>Другие частые</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">fácil</span><span class="ru-word">лёгкий, простой</span></div>
+    <div class="row"><span class="es-word">difícil</span><span class="ru-word">трудный</span></div>
+    <div class="row"><span class="es-word">rápido / rápida</span><span class="ru-word">быстрый</span></div>
+    <div class="row"><span class="es-word">lento / lenta</span><span class="ru-word">медленный</span></div>
+    <div class="row"><span class="es-word">interesante</span><span class="ru-word">интересный</span></div>
+    <div class="row"><span class="es-word">importante</span><span class="ru-word">важный</span></div>
+    <div class="row"><span class="es-word">feliz</span><span class="ru-word">счастливый</span></div>
+    <div class="row"><span class="es-word">triste</span><span class="ru-word">грустный</span></div>
+  </div>
+
+  <div class="note">
+    <strong>Согласование:</strong> <em>el libro grande</em> — <em>la casa grande</em> — <em>los libros grandes</em> — <em>las casas grandes</em>. <br>
+    На <em>-e</em> или согласную (grande, fácil, joven) род не меняют, только число: <em>-s</em> или <em>-es</em>.
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Tengo una casa <em>grande</em>.</div><div class="ru-s">У меня большой дом.</div></div>
+    <div class="ex"><div class="es-s">Es un libro <em>interesante</em>.</div><div class="ru-s">Это интересная книга.</div></div>
+    <div class="ex"><div class="es-s">Mi hermana es <em>alta</em> y <em>delgada</em>.</div><div class="ru-s">Моя сестра высокая и худая.</div></div>
+    <div class="ex"><div class="es-s">Los gatos son <em>bonitos</em>.</div><div class="ru-s">Кошки красивые.</div></div>
+    <div class="ex"><div class="es-s">El examen es <em>difícil</em>.</div><div class="ru-s">Экзамен трудный.</div></div>
+  </div>
+</section>
+
+<!-- 21. ВРЕМЯ -->
+<section id="hora">
+  <div class="sec-head">
+    <div class="sec-num">21</div>
+    <div class="sec-title">
+      <h2>Время</h2>
+      <div class="es">La hora</div>
+    </div>
+  </div>
+
+  <p>Чтобы спросить время: <strong>¿Qué hora es?</strong> или <strong>¿Qué hora tienes?</strong></p>
+
+  <h3>Как отвечать</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Es la <em>una</em>.</div><div class="ru-s">Час (1:00).</div></div>
+    <div class="ex"><div class="es-s">Son las <em>dos</em>.</div><div class="ru-s">Два часа (2:00).</div></div>
+    <div class="ex"><div class="es-s">Son las <em>tres</em>.</div><div class="ru-s">Три часа.</div></div>
+    <div class="ex"><div class="es-s">Son las <em>doce</em>.</div><div class="ru-s">Двенадцать часов.</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Важно:</strong> для 1 часа — <em>Es la una</em> (единственное число). Для всех остальных — <em>Son las…</em> (множественное).
+  </div>
+
+  <h3>Минуты и части часа</h3>
+  <div class="vocab single">
+    <div class="row"><span class="es-word">y cinco</span><span class="ru-word">пять минут</span></div>
+    <div class="row"><span class="es-word">y diez</span><span class="ru-word">десять минут</span></div>
+    <div class="row"><span class="es-word">y cuarto</span><span class="ru-word">пятнадцать минут (четверть)</span></div>
+    <div class="row"><span class="es-word">y veinte</span><span class="ru-word">двадцать минут</span></div>
+    <div class="row"><span class="es-word">y media</span><span class="ru-word">половина (тридцать минут)</span></div>
+    <div class="row"><span class="es-word">menos veinte</span><span class="ru-word">без двадцати</span></div>
+    <div class="row"><span class="es-word">menos cuarto</span><span class="ru-word">без пятнадцати</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Es la una <em>y media</em>.</div><div class="ru-s">Половина второго (1:30).</div></div>
+    <div class="ex"><div class="es-s">Son las tres <em>y cuarto</em>.</div><div class="ru-s">Четверть четвёртого (3:15).</div></div>
+    <div class="ex"><div class="es-s">Son las cinco <em>menos cuarto</em>.</div><div class="ru-s">Без четверти пять (4:45).</div></div>
+    <div class="ex"><div class="es-s">Son las diez <em>y veinte</em>.</div><div class="ru-s">Двадцать минут одиннадцатого (10:20).</div></div>
+    <div class="ex"><div class="es-s">¿Qué hora es? — Son las siete.</div><div class="ru-s">Который час? — Семь часов.</div></div>
+  </div>
+
+  <h3>Части дня</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">por la mañana</span><span class="ru-word">утром</span></div>
+    <div class="row"><span class="es-word">por la tarde</span><span class="ru-word">днём / вечером</span></div>
+    <div class="row"><span class="es-word">por la noche</span><span class="ru-word">ночью / вечером</span></div>
+    <div class="row"><span class="es-word">a mediodía</span><span class="ru-word">в полдень</span></div>
+    <div class="row"><span class="es-word">a medianoche</span><span class="ru-word">в полночь</span></div>
+  </div>
+
+  <div class="note">
+    <strong>24-часовой формат</strong> тоже используется, особенно в расписаниях: <em>las quince horas</em> = 15:00. В разговоре чаще 12-часовой + <em>de la mañana / de la tarde / de la noche</em>.
+  </div>
+</section>
+
+<!-- 22. ДЕНЬГИ -->
+<section id="dinero">
+  <div class="sec-head">
+    <div class="sec-num">22</div>
+    <div class="sec-title">
+      <h2>Деньги</h2>
+      <div class="es">El dinero</div>
+    </div>
+  </div>
+
+  <h3>Валюта и слова</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">el dinero</span><span class="ru-word">деньги</span></div>
+    <div class="row"><span class="es-word">el euro · los euros</span><span class="ru-word">евро</span></div>
+    <div class="row"><span class="es-word">el céntimo</span><span class="ru-word">цент (1/100 евро)</span></div>
+    <div class="row"><span class="es-word">la moneda</span><span class="ru-word">монета</span></div>
+    <div class="row"><span class="es-word">el billete</span><span class="ru-word">купюра</span></div>
+    <div class="row"><span class="es-word">el precio</span><span class="ru-word">цена</span></div>
+    <div class="row"><span class="es-word">la cuenta</span><span class="ru-word">счёт (в кафе)</span></div>
+    <div class="row"><span class="es-word">el cambio</span><span class="ru-word">сдача / обмен</span></div>
+  </div>
+
+  <h3>Дорого / дёшево</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">caro / cara</span><span class="ru-word">дорогой</span></div>
+    <div class="row"><span class="es-word">barato / barata</span><span class="ru-word">дешёвый</span></div>
+    <div class="row"><span class="es-word">gratis</span><span class="ru-word">бесплатно</span></div>
+    <div class="row"><span class="es-word">el descuento</span><span class="ru-word">скидка</span></div>
+  </div>
+
+  <h3>Полезные фразы</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">¿Cuánto <em>cuesta</em>?</div><div class="ru-s">Сколько стоит?</div></div>
+    <div class="ex"><div class="es-s">¿Cuánto <em>cuestan</em>?</div><div class="ru-s">Сколько стоят? (мн. ч.)</div></div>
+    <div class="ex"><div class="es-s">Cuesta <em>diez euros</em>.</div><div class="ru-s">Стоит десять евро.</div></div>
+    <div class="ex"><div class="es-s">Es muy <em>caro</em>.</div><div class="ru-s">Это очень дорого.</div></div>
+    <div class="ex"><div class="es-s">Es <em>barato</em>.</div><div class="ru-s">Это дёшево.</div></div>
+    <div class="ex"><div class="es-s">¿Tiene <em>cambio</em>?</div><div class="ru-s">У вас есть сдача?</div></div>
+    <div class="ex"><div class="es-s">La cuenta, por favor.</div><div class="ru-s">Счёт, пожалуйста.</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Глагол costar</strong> (стоить) — неправильный: <em>cuesta</em> (ед.), <em>cuestan</em> (мн.). <br>
+    После числительных: <em>cinco euros</em>, <em>un euro</em>.
+  </div>
+</section>
+
+<!-- 23. ГЛАВНЫЕ ВОПРОСЫ -->
+<section id="preguntas">
+  <div class="sec-head">
+    <div class="sec-num">23</div>
+    <div class="sec-title">
+      <h2>Главные вопросы</h2>
+      <div class="es">Las palabras interrogativas</div>
+    </div>
+  </div>
+
+  <p>На вопросительных словах ставим <strong>знак ударения</strong> (tilde). Они могут стоять и в середине вопроса. Пример «¿Y tú dónde vives?» означает «А ты где живёшь?». В письменной речи — открывающий и закрывающий знаки: <em>¿…?</em></p>
+
+  <div class="vocab single">
+    <div class="row"><span class="es-word">¿Qué?</span><span class="ru-word">Что? / Какой?</span></div>
+    <div class="row"><span class="es-word">¿Quién? · ¿Quiénes?</span><span class="ru-word">Кто? (ед. / мн.)</span></div>
+    <div class="row"><span class="es-word">¿Dónde?</span><span class="ru-word">Где? / Куда?</span></div>
+    <div class="row"><span class="es-word">¿Cuándo?</span><span class="ru-word">Когда?</span></div>
+    <div class="row"><span class="es-word">¿Cómo?</span><span class="ru-word">Как?</span></div>
+    <div class="row"><span class="es-word">¿Por qué?</span><span class="ru-word">Почему?</span></div>
+    <div class="row"><span class="es-word">¿Cuánto? · ¿Cuánta?</span><span class="ru-word">Сколько? (м / ж)</span></div>
+    <div class="row"><span class="es-word">¿Cuántos? · ¿Cuántas?</span><span class="ru-word">Сколько? (мн. м / ж)</span></div>
+    <div class="row"><span class="es-word">¿Cuál? · ¿Cuáles?</span><span class="ru-word">Какой? / Который?</span></div>
+    <div class="row"><span class="es-word">¿De dónde?</span><span class="ru-word">Откуда?</span></div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">¿<em>Qué</em> es esto?</div><div class="ru-s">Что это?</div></div>
+    <div class="ex"><div class="es-s">¿<em>Quién</em> es ella?</div><div class="ru-s">Кто она?</div></div>
+    <div class="ex"><div class="es-s">¿<em>Dónde</em> vives?</div><div class="ru-s">Где ты живёшь?</div></div>
+    <div class="ex"><div class="es-s">¿<em>Cuándo</em> es tu cumpleaños?</div><div class="ru-s">Когда твой день рождения?</div></div>
+    <div class="ex"><div class="es-s">¿<em>Cómo</em> te llamas?</div><div class="ru-s">Как тебя зовут?</div></div>
+    <div class="ex"><div class="es-s">¿<em>Por qué</em> estudias español?</div><div class="ru-s">Почему ты учишь испанский?</div></div>
+    <div class="ex"><div class="es-s">¿<em>Cuánto</em> cuesta?</div><div class="ru-s">Сколько стоит?</div></div>
+    <div class="ex"><div class="es-s">¿<em>Cuántos</em> años tienes?</div><div class="ru-s">Сколько тебе лет?</div></div>
+    <div class="ex"><div class="es-s">¿<em>Cuál</em> es tu color favorito?</div><div class="ru-s">Какой твой любимый цвет?</div></div>
+    <div class="ex"><div class="es-s">¿<em>De dónde</em> eres?</div><div class="ru-s">Откуда ты?</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Ответ на «por qué»:</strong> потому что — <em>porque</em> (слитно, без ударения). <br>
+    <em>¿Por qué?</em> → <em>Porque me gusta.</em>
+  </div>
+</section>
+
+<!-- 24. SER И ESTAR -->
+<section id="ser-estar">
+  <div class="sec-head">
+    <div class="sec-num">24</div>
+    <div class="sec-title">
+      <h2>Ser и estar</h2>
+      <div class="es">Los verbos ser y estar</div>
+    </div>
+  </div>
+
+  <p>Оба глагола переводятся как «быть», но используются по-разному. Это одна из самых важных тем A1.</p>
+
+  <h3>Спряжение <span class="ru">— настоящее время</span></h3>
+  <div class="conjug">
+    <div class="h">Местоимение</div><div class="h">ser</div><div class="h">estar</div>
+    <div class="c">yo</div><div class="c es">soy</div><div class="c es">estoy</div>
+    <div class="c">tú</div><div class="c es">eres</div><div class="c es">estás</div>
+    <div class="c">él / ella / usted</div><div class="c es">es</div><div class="c es">está</div>
+    <div class="c">nosotros / as</div><div class="c es">somos</div><div class="c es">estamos</div>
+    <div class="c">vosotros / as</div><div class="c es">sois</div><div class="c es">estáis</div>
+    <div class="c">ellos / ellas / ustedes</div><div class="c es">son</div><div class="c es">están</div>
+  </div>
+
+  <h3>Когда какой?</h3>
+  <div class="vocab single">
+    <div class="row"><span class="es-word"><em>ser</em> — постоянное</span><span class="ru-word">профессия, национальность, характер, время, описание</span></div>
+    <div class="row"><span class="es-word"><em>estar</em> — временное / место</span><span class="ru-word">местонахождение, состояние, эмоции, «как дела»</span></div>
+  </div>
+
+  <h3>Примеры с ser</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Soy <em>rusa</em>.</div><div class="ru-s">Я русская. (национальность)</div></div>
+    <div class="ex"><div class="es-s">Él es <em>profesor</em>.</div><div class="ru-s">Он учитель. (профессия)</div></div>
+    <div class="ex"><div class="es-s">Es la una.</div><div class="ru-s">Сейчас час. (время)</div></div>
+    <div class="ex"><div class="es-s">El libro es <em>interesante</em>.</div><div class="ru-s">Книга интересная. (описание)</div></div>
+  </div>
+
+  <h3>Примеры с estar</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Estoy <em>en casa</em>.</div><div class="ru-s">Я дома. (место)</div></div>
+    <div class="ex"><div class="es-s">¿Cómo <em>estás</em>?</div><div class="ru-s">Как дела? (состояние)</div></div>
+    <div class="ex"><div class="es-s">Estoy <em>cansada</em>.</div><div class="ru-s">Я устала. (временное состояние)</div></div>
+    <div class="ex"><div class="es-s">El libro <em>está</em> en la mesa.</div><div class="ru-s">Книга на столе. (место)</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Запомни:</strong> <em>ser</em> = кто ты / что это такое. <em>estar</em> = где ты / как ты себя чувствуешь. <br>
+    Есть исключения, но на A1 этого достаточно.
+  </div>
+</section>
+
+<!-- 25. ГЛАГОЛ IR -->
+<section id="ir">
+  <div class="sec-head">
+    <div class="sec-num">25</div>
+    <div class="sec-title">
+      <h2>Глагол ir</h2>
+      <div class="es">El verbo ir (идти / ехать)</div>
+    </div>
+  </div>
+
+  <p><em>Ir</em> — «идти» или «ехать». Очень частый глагол. Часто + <em>a</em> + место.</p>
+
+  <h3>Спряжение</h3>
+  <div class="conjug">
+    <div class="h">Местоимение</div><div class="h">Форма</div><div class="h">Перевод</div>
+    <div class="c">yo</div><div class="c es">voy</div><div class="c">я иду / еду</div>
+    <div class="c">tú</div><div class="c es">vas</div><div class="c">ты идёшь</div>
+    <div class="c">él / ella / usted</div><div class="c es">va</div><div class="c">он или она идёт, Вы идёте</div>
+    <div class="c">nosotros / as</div><div class="c es">vamos</div><div class="c">мы идём</div>
+    <div class="c">vosotros / as</div><div class="c es">vais</div><div class="c">вы идёте</div>
+    <div class="c">ellos / ellas / ustedes</div><div class="c es">van</div><div class="c">они идут, вы идёте</div>
+  </div>
+
+  <h3>Примеры</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s"><em>Voy</em> a casa.</div><div class="ru-s">Я иду домой.</div></div>
+    <div class="ex"><div class="es-s">¿Adónde <em>vas</em>?</div><div class="ru-s">Куда ты идёшь?</div></div>
+    <div class="ex"><div class="es-s">Vamos al cine.</div><div class="ru-s">Мы идём в кино.</div></div>
+    <div class="ex"><div class="es-s">Ella <em>va</em> a la escuela.</div><div class="ru-s">Она идёт в школу.</div></div>
+    <div class="ex"><div class="es-s">¿Vas en coche o a pie?</div><div class="ru-s">Ты едешь на машине или идёшь пешком?</div></div>
+  </div>
+
+  <div class="note">
+    <strong>Ir a + инфинитив</strong> = ближайшее будущее: <em>Voy a estudiar</em> — Я собираюсь учиться / Я буду учиться. <br>
+    <em>a</em> + <em>el</em> = <em>al</em>: <em>voy al parque</em> (в парк).
+  </div>
+</section>
+
+<!-- 26. ЕДА И НАПИТКИ -->
+<section id="comida">
+  <div class="sec-head">
+    <div class="sec-num">26</div>
+    <div class="sec-title">
+      <h2>Еда и напитки</h2>
+      <div class="es">La comida y las bebidas</div>
+    </div>
+  </div>
+
+  <h3>Еда</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">la comida</span><span class="ru-word">еда, обед</span></div>
+    <div class="row"><span class="es-word">el pan</span><span class="ru-word">хлеб</span></div>
+    <div class="row"><span class="es-word">el arroz</span><span class="ru-word">рис</span></div>
+    <div class="row"><span class="es-word">la carne</span><span class="ru-word">мясо</span></div>
+    <div class="row"><span class="es-word">el pescado</span><span class="ru-word">рыба</span></div>
+    <div class="row"><span class="es-word">la fruta</span><span class="ru-word">фрукты</span></div>
+    <div class="row"><span class="es-word">la verdura</span><span class="ru-word">овощи</span></div>
+    <div class="row"><span class="es-word">el queso</span><span class="ru-word">сыр</span></div>
+    <div class="row"><span class="es-word">el huevo</span><span class="ru-word">яйцо</span></div>
+    <div class="row"><span class="es-word">la sopa</span><span class="ru-word">суп</span></div>
+    <div class="row"><span class="es-word">la ensalada</span><span class="ru-word">салат</span></div>
+    <div class="row"><span class="es-word">el postre</span><span class="ru-word">десерт</span></div>
+  </div>
+
+  <h3>Напитки</h3>
+  <div class="vocab">
+    <div class="row"><span class="es-word">el agua</span><span class="ru-word">вода <span class="pron">(ж. р.!)</span></span></div>
+    <div class="row"><span class="es-word">el café</span><span class="ru-word">кофе</span></div>
+    <div class="row"><span class="es-word">el té</span><span class="ru-word">чай</span></div>
+    <div class="row"><span class="es-word">la leche</span><span class="ru-word">молоко</span></div>
+    <div class="row"><span class="es-word">el zumo</span><span class="ru-word">сок</span></div>
+    <div class="row"><span class="es-word">el vino</span><span class="ru-word">вино</span></div>
+    <div class="row"><span class="es-word">la cerveza</span><span class="ru-word">пиво</span></div>
+  </div>
+
+  <h3>Полезные фразы</h3>
+  <div class="examples">
+    <div class="ex"><div class="es-s">Tengo <em>hambre</em>.</div><div class="ru-s">Я голоден / хочу есть.</div></div>
+    <div class="ex"><div class="es-s">Tengo <em>sed</em>.</div><div class="ru-s">Я хочу пить.</div></div>
+    <div class="ex"><div class="es-s">¿Qué quieres <em>comer</em>?</div><div class="ru-s">Что ты хочешь есть?</div></div>
+    <div class="ex"><div class="es-s">Me gusta el <em>café</em>.</div><div class="ru-s">Мне нравится кофе.</div></div>
+    <div class="ex"><div class="es-s">Quiero un <em>zumo de naranja</em>.</div><div class="ru-s">Я хочу апельсиновый сок.</div></div>
+    <div class="ex"><div class="es-s">La cuenta, por favor.</div><div class="ru-s">Счёт, пожалуйста.</div></div>
+  </div>
+
+  <div class="note">
+    <strong>el agua</strong> — женский род, но артикль <em>el</em> (из-за ударения на a). Во мн. ч. — <em>las aguas</em>. <br>
+    <em>Tener hambre / sed</em> — «иметь голод / жажду» (не «быть голодным»).
+  </div>
+</section>
+
+<div class="footer">
+  <em>¡Buena suerte!</em> · всего 26 разделов · A1
+</div>
+
+</main>
+</div>
+
+</body>
+</html>
